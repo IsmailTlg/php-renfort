@@ -15,7 +15,7 @@ function validerVelo($data){
     $firstPart = substr($data['reference'], 0, 4);
     $secondPart = substr($data['reference'], 4);
     if($firstPart !== "VEL-" || $secondPart < 0 || $secondPart > 999 || strlen($secondPart) != 3){
-        $errors['reference'] = 'format de reference Errour, suivre form "VEL-XXX"';
+        $errors['reference'] = 'format de reference Errour, suivre la form "VEL-XXX"';
     }
     $isValide = filter_var($data['prix_jour'], FILTER_VALIDATE_INT, [
         'options' => ['min_range' => 1000,
@@ -43,6 +43,7 @@ function validerVelo($data){
         <input type="submit">
     </form>
     <ul>
+        //B 4  est verifier ! 
         <?php foreach(validerVelo($_POST) as $error) { ?>
             <li><?php echo $error; ?></li>
         <?php } ?>
