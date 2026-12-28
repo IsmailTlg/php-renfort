@@ -37,10 +37,15 @@ function validerVelo($data){
 </head>
 <body>
     <form action="" method = "post">
-        <input type="text" name = "modele" placeholder = "Entrez modele..."><br>
-        <input type="text" name = "reference" placeholder = "Entrez reference..."><br>
-        <input type="text" name = "prix_jour" placeholder = "Entrez prix..."><br>
+        <input type="text" name = "modele" placeholder = "Entrez modele..." value = "<?php echo $_POST['modele'];?>"><br>
+        <input type="text" name = "reference" placeholder = "Entrez reference..." value = "<?php echo $_POST['reference'];?>"><br>
+        <input type="text" name = "prix_jour" placeholder = "Entrez prix..." value = "<?php echo $_POST['prix_jour'];?>"><br>
         <input type="submit">
     </form>
+    <ul>
+        <?php foreach(validerVelo($_POST) as $error) { ?>
+            <li><?php echo $error; ?></li>
+        <?php } ?>
+    </ul>
 </body>
 </html>
