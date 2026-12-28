@@ -43,7 +43,7 @@ function validerVelo($data){
         <input type="submit">
     </form>
     <ul>
-        //B 4  est verifier ! 
+        <!-- //B 4  est verifier !  -->
         <?php foreach(validerVelo($_POST) as $error) { ?>
             <li><?php echo $error; ?></li>
         <?php } ?>
