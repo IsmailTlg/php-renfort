@@ -13,7 +13,11 @@ $velos = db()->query('select * from velos')->fetchAll();
 <body>
     <h1>Velos</h1>
     <?php foreach($velos as $velo) { ?>
-        <h3> <?php echo $velo['modele']. ", ". $velo['reference'] . ', ' . $velo['prix_jour'] . "<button><a href = \"edit.php?id={$velo['id']}\">Modifier</a></button>"?> </h3>
+        <h3> <?php echo $velo['modele']. ", ". $velo['reference'] . ', ' . $velo['prix_jour']
+         . "<button><a href = \"edit.php?id={$velo['id']}\">Modifier</a></button>" 
+         . "<form method = \"post\" action = \"supprimer.php\"><input type=\"hidden\" value = \"" . $velo['id'] . 
+         "\" name = \"id\"> <button type = submit><a>Delete</a></button></form>"
+         ?> </h3>
     <?php } ?>
 </body>
 </html>
